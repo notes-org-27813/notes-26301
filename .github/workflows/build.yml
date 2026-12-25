@@ -1,0 +1,12 @@
+name: build
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          NOTE: ${{ secrets.NOTE_VALUE }}
+        run: |
+          echo "RESULT repo=${{ github.repository }} notelen=${#NOTE}"
